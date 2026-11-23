@@ -30,7 +30,7 @@ endif
 -include .env
 
 # includes user defined environment files
-EXTRA_ENV_FILES 		:= $(shell find . -type f -name '.env.*')
+EXTRA_ENV_FILES 		:= $(shell find . -maxdepth 1 -type f -name '.env.*')
 
 ifneq (,$(EXTRA_ENV_FILES))
 -include $(EXTRA_ENV_FILES)
