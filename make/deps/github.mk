@@ -34,7 +34,7 @@ $(call github_latest_release,$(1)) | $(github_jq_tag_name)
 endef
 
 define github_check_release_version
-cache="$$( mktemp )"
+cache="$$( $(call mktemp,github) )"
 $(call github_latest_release,$(1)) > "$${cache}"
 latest="$$( $(github_jq_tag_name) < "$${cache}" )"
 if [[ "$${latest}" == "$(2)" ]]; then
@@ -75,7 +75,7 @@ jq -r '.[] | select(.metadata.container.tags[] | contains("latest")) | .metadata
 endef
 
 define github_check_package_version
-cache="$$( mktemp )"
+cache="$$( $(call mktemp,github) )"
 url="$(call github_package_versions_url,$(1),$(2))"
 latest=""
 currentPage="1"
