@@ -118,5 +118,8 @@ INCLUDED_MAKEFILES		+= $(filter $(foreach dep,$(DEPENDENCIES),%/deps/$(dep).mk),
 
 endif
 
+# initiliaze check targets
+CHECK_TARGETS			:=
+
 # includes sub makefiles from the "make" directory
 -include $(INCLUDED_MAKEFILES)
